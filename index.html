@@ -13,6 +13,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#0f1113);--panel:light-dark(#fff,#181b1e);--ink:light-dark(#15171a,#eceef0);--mute:light-dark(#5b636b,#98a1a9);--line:light-dark(#dde1e5,#2a2f35);--steel:light-dark(#e7eaed,#202428);--rail:light-dark(#17191c,#0a0b0c);--tom:light-dark(#d23a22,#ff6a52);--tomS:light-dark(#fde8e4,#3a1a15);--saf:light-dark(#a86c00,#f2b233);--safS:light-dark(#fff3d6,#33270e);--ok:light-dark(#1d7440,#56c784);--okS:light-dark(#e3f4e9,#14281c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.disp{font-family:Archivo,system-ui,sans-serif;font-stretch:82%;letter-spacing:-.01em;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -20,9 +21,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>window.FB_CONFIG={/*FIREBASE_CONFIG*/};</script>
+<script>window.FB_CONFIG={apiKey:"AIzaSyDE05-olIwikEo37FXFpNU55jAFD5NmxEA",authDomain:"dawat-restaurant-c29f5.firebaseapp.com",projectId:"dawat-restaurant-c29f5",storageBucket:"dawat-restaurant-c29f5.firebasestorage.app",messagingSenderId:"392905088565",appId:"1:392905088565:web:8b839606b8c37e02485b7c"};</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <style>
@@ -143,7 +143,7 @@ dialog form{display:flex;flex-direction:column;max-height:92vh}
 #lock[hidden],.login[hidden]{display:none}
 #lock form,.login form{width:min(340px,100%);display:grid;gap:14px;text-align:center}
 #lock h2,.login h2{font-size:30px}#lock p,.login p{margin:0;color:#9aa3ab;font-size:14px}
-#lock input{text-align:center;font-size:28px;letter-spacing:.5em;background:#23272b;border-color:#3a4047;color:#fff;min-height:56px}
+#lock input,.login input{text-align:center;font-size:28px;letter-spacing:.5em;background:#23272b;border-color:#3a4047;color:#fff;min-height:56px}
 #lock .err,.login .err{color:#ff6a52;min-height:20px;font-weight:600}
 #lock .btn,.login .btn{justify-content:center;min-height:50px;font-size:17px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:max-content;max-width:92vw}
@@ -179,7 +179,7 @@ dialog form{display:flex;flex-direction:column;max-height:92vh}
 </div>
 <dialog id="dlg"><form id="dlgF" novalidate><div class="dh"><h2 id="dlgT"></h2></div><div class="db" id="dlgB"></div><div class="df"><button type="button" class="btn ghost del" id="dlgDel">Delete</button><button type="button" class="btn" data-act="closeDlg" id="dlgX">Cancel</button><button type="submit" class="btn pri" id="dlgOk">Save</button></div></form></dialog>
 <div id="toast" aria-live="polite"></div>
-<div id="lock" class="login" data-login hidden><form id="loginF"><svg width="54" height="54" viewBox="0 0 34 34" aria-hidden="true" style="margin:0 auto"><rect x="3" y="3" width="28" height="28" rx="7" fill="#d23a22"/><path d="M11 9v16h4a8 8 0 0 0 0-16z" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><h2>DAWAT RESTAURANT</h2><p id="loginMsg">Sign in with your Google account to open.</p><div class="err" id="loginErr"></div><button class="btn pri" type="submit" id="loginBtn">Sign in with Google</button><button class="btn" type="button" id="logoutBtn" hidden>Use another account</button></form></div>
+<div id="gate" class="login" hidden><form id="gateF" autocomplete="off"><svg width="54" height="54" viewBox="0 0 34 34" aria-hidden="true" style="margin:0 auto"><rect x="3" y="3" width="28" height="28" rx="7" fill="#d23a22"/><path d="M11 9v16h4a8 8 0 0 0 0-16z" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><h2>DAWAT RESTAURANT</h2><p id="gateMsg">Enter PIN to open</p><input id="gPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="PIN"><input id="gPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="PIN again" aria-label="PIN again" hidden><div class="err" id="gErr"></div><button class="btn pri" type="submit" id="gBtn">Open</button><button class="btn" type="button" id="gMode">First time? Create PIN</button></form></div>
 <div id="lock" hidden><form id="lockF" autocomplete="off"><svg width="54" height="54" viewBox="0 0 34 34" aria-hidden="true" style="margin:0 auto"><rect x="3" y="3" width="28" height="28" rx="7" fill="#d23a22"/><path d="M11 9v16h4a8 8 0 0 0 0-16z" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><h2 id="lockName">DAWAT RESTAURANT</h2><p>Enter PIN to open</p><input id="lockPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" aria-label="PIN"><div class="err" id="lockErr"></div><button class="btn pri" type="submit">Open</button><p>Forgot PIN? Ask the owner to reset it.</p></form></div>
 
 <script>
@@ -220,9 +220,9 @@ const cutoff=()=>addDays(today(),-60);
 
 /* ---------- store ---------- */
 function saveLocal(){if(mode==='local')ls.set(LS,JSON.stringify({S,cfg}))}
-async function put(col,id,data){S[col]={...S[col],[id]:data};if(mode==='db'){try{await db.doc(col+'/'+id).set(data)}catch(e){toast('Could not save: '+(e&&e.message||e))}}else saveLocal();schedule()}
-async function del(col,id){const o={...S[col]};delete o[id];S[col]=o;if(mode==='db'){try{await db.doc(col+'/'+id).delete()}catch(e){toast('Could not delete: '+(e&&e.message||e))}}else saveLocal();schedule()}
-async function putCfg(c){cfg=c;if(mode==='db'){try{await db.doc('meta/settings').set(c)}catch(e){toast('Could not save setup')}}else saveLocal();render()}
+async function put(col,id,data){S[col]={...S[col],[id]:data};if(mode==='db'){try{await db.doc(P(col+'/'+id)).set(data)}catch(e){toast('Could not save: '+(e&&e.message||e))}}else saveLocal();schedule()}
+async function del(col,id){const o={...S[col]};delete o[id];S[col]=o;if(mode==='db'){try{await db.doc(P(col+'/'+id)).delete()}catch(e){toast('Could not delete: '+(e&&e.message||e))}}else saveLocal();schedule()}
+async function putCfg(c){cfg=c;if(mode==='db'){try{await db.doc(P('meta/settings')).set(c)}catch(e){toast('Could not save setup')}}else saveLocal();render()}
 let rq=0;function schedule(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
 async function move(id,type,delta,o={}){
  const it=S.items[id];if(!it)return;const n={...it,qty:r3((it.qty||0)+delta),updated:Date.now()};
@@ -457,10 +457,9 @@ V.reports={t:'Reports',tools:()=>`<select data-f="range" aria-label="Period">${[
 /* setup */
 V.setup={t:'Settings',tools:()=>'',body(){const n=list('items').length+list('recipes').length;
  return `<div class="setup"><section class="card"><h2>Restaurant</h2><div class="fg"><label>Restaurant name<input id="sName" value="${esc(cfg.name)}"></label><label>Currency symbol<input id="sCur" value="${esc(cfg.currency)}" maxlength="4"></label><label>Kitchen sections<input id="sSt" value="${esc(cfg.stations.join(', '))}"><small>Example: Tandoor, Curry, Bar</small></label></div><div class="tools" style="margin-top:12px"><button class="btn pri" data-act="saveSetup">Save</button></div></section>
- <section class="card"><h2>Account</h2><p class="sub">${fbUser?'Signed in as <b>'+esc(fbUser.email)+'</b>':'Not signed in'}</p>${fbUser?'<div class="tools"><button class="btn" data-act="signOut">Sign out</button></div>':''}</section>
- <section class="card"><h2>PIN lock</h2><p class="sub">${cfg.pinHash?'PIN lock is <b>on</b>. The app asks for the PIN when opened and locks after 30 minutes without use. Same PIN for everyone.':'PIN lock is off. Set a 4 to 6 digit PIN to lock the app. Same PIN for everyone.'}</p><div class="tools">${cfg.pinHash?'<button class="btn" data-act="setPin">Change PIN</button><button class="btn ghost" data-act="removePin" style="color:var(--tom)">Remove PIN</button>':'<button class="btn pri" data-act="setPin">Set PIN</button>'}</div></section>
+ <section class="card"><h2>PIN</h2><p class="sub">Everyone opens the app with the same PIN. The app locks after 30 minutes without use.</p><div class="tools"><button class="btn" data-act="changePin">Change PIN</button><button class="btn" data-act="lockNow">Lock now</button></div></section>
  <section class="card"><h2>Your name</h2><div class="fg"><label>Your name<input id="sMe" value="${esc(me)}"><small>Shown on every entry you make (saved on this phone or computer)</small></label></div><div class="tools" style="margin-top:12px"><button class="btn" data-act="saveMe">Save name</button></div></section>
- <section class="card"><h2>Data</h2><p class="sub">${mode==='db'?'Data is saved online. Everyone allowed sees the same data.':'Data is saved only in this browser.'}</p><p class="sub">${list('items').length} items · ${list('purchases').length} bills · ${list('sales').length} sales entries · ${list('moves').length} stock entries (last 60 days)</p><div class="tools"><button class="btn" data-act="backup">Copy backup</button><button class="btn" data-act="restore">Restore backup</button><button class="btn" data-act="cleanOld">Clear entries older than 90 days</button><button class="btn ghost" data-act="clearAll" style="color:var(--tom)">Clear all data</button></div></section></div>`}};
+ <section class="card"><h2>Data</h2><p class="sub">${mode==='db'?'Data is saved online. Everyone with the PIN sees the same data.':'Data is saved only in this browser.'}</p><p class="sub">${list('items').length} items · ${list('purchases').length} bills · ${list('sales').length} sales entries · ${list('moves').length} stock entries (last 60 days)</p><div class="tools"><button class="btn" data-act="backup">Copy backup</button><button class="btn" data-act="restore">Restore backup</button><button class="btn" data-act="cleanOld">Clear entries older than 90 days</button><button class="btn ghost" data-act="clearAll" style="color:var(--tom)">Clear all data</button></div></section></div>`}};
 
 /* misc states */
 function loading(){return `<div class="card"><p class="empty" id="connMsg">Loading your kitchen…</p></div>`}
@@ -495,10 +494,20 @@ const A={
  addRecipe:()=>recipeModal(),editRecipe:id=>recipeModal(id),addSup:()=>supModal(),editSup:id=>supModal(id),
  saveSetup(){const st=$('#sSt').value.split(',').map(s=>s.trim()).filter(Boolean);putCfg({...cfg,name:$('#sName').value.trim()||'DAWAT RESTAURANT',currency:$('#sCur').value.trim()||'₹',stations:st.length?st:['Kitchen']});toast('Saved')},
  saveMe(){me=$('#sMe').value.trim();ls.set('rk-me',me);toast('Name saved')},
- async cleanOld(){const cut=addDays(today(),-90);let ids=[];if(mode==='db'){try{const sn=await db.collection('moves').where('date','<',cut).get();ids=sn.docs.map(d=>d.id)}catch(e){toast('Could not read old entries');return}}else ids=list('moves').filter(m=>m.date<cut).map(m=>m.id);
+ async cleanOld(){const cut=addDays(today(),-90);let ids=[];if(mode==='db'){try{const sn=await db.collection(P('moves')).where('date','<',cut).get();ids=sn.docs.map(d=>d.id)}catch(e){toast('Could not read old entries');return}}else ids=list('moves').filter(m=>m.date<cut).map(m=>m.id);
   if(!ids.length){toast('No entries older than '+dshow(cut));return}
-  modal('Clear old entries',`<p>${ids.length} stock entries before ${dshow(cut)} will be deleted to free space. Your stock, purchase bills and sale entries stay. Copy a backup first if you want to keep them.</p>`,async()=>{for(const id of ids){if(mode==='db'){try{await db.doc('moves/'+id).delete()}catch(e){}}else await del('moves',id)}toast(ids.length+' old entries cleared')},{ok:'Delete '+ids.length+' records'})},
- lockNow(){lockApp()},signOut(){try{firebase.auth().signOut()}catch(e){}},
+  modal('Clear old entries',`<p>${ids.length} stock entries before ${dshow(cut)} will be deleted to free space. Your stock, purchase bills and sale entries stay. Copy a backup first if you want to keep them.</p>`,async()=>{for(const id of ids){if(mode==='db'){try{await db.doc(P('moves/'+id)).delete()}catch(e){}}else await del('moves',id)}toast(ids.length+' old entries cleared')},{ok:'Delete '+ids.length+' records'})},
+ lockNow(){try{sessionStorage.removeItem('rk-key')}catch(e){}location.reload()},
+ changePin(){modal('Change PIN',`<div class="fg"><label>New PIN (6 to 8 digits)<input name="p1" type="password" inputmode="numeric" maxlength="8" required autofocus></label><label>New PIN again<input name="p2" type="password" inputmode="numeric" maxlength="8" required></label></div><p class="sub" style="margin-top:12px">All data moves to the new PIN. Keep this page open until it finishes, then tell your manager the new PIN.</p>`,async fd=>{
+  const a=String(fd.get('p1')||'').trim(),b=String(fd.get('p2')||'').trim();if(!/^[0-9]{6,8}$/.test(a)){toast('PIN must be 6 to 8 digits');return false}if(a!==b){toast('The two PINs are not the same');return false}
+  const nk=await pinHash(a),NB='stores/'+nk+'/';if(NB===BASE){toast('That is the current PIN');return false}
+  const ex=await fdb.doc(NB+'meta/settings').get();if(ex.exists){toast('Choose a different PIN');return false}
+  toast('Moving data… keep this page open');
+  for(const c of COLS){const sn=await fdb.collection(BASE+c).get();for(const d of sn.docs)await fdb.doc(NB+c+'/'+d.id).set(d.data())}
+  await fdb.doc(NB+'meta/settings').set({...cfg,pinHash:''});
+  for(const c of COLS){const sn=await fdb.collection(BASE+c).get();for(const d of sn.docs)await fdb.doc(BASE+c+'/'+d.id).delete()}
+  await fdb.doc(BASE+'meta/settings').delete();
+  try{sessionStorage.setItem('rk-key',nk)}catch(e){}location.reload()},{ok:'Change PIN'})},
  setPin(){pinModal(false)},removePin(){pinModal(true)},
  backup(){copyText(JSON.stringify({cfg,data:S}),'Backup')},
  restore(){modal('Restore backup',`<p class="sub">Paste a backup copied from this page. Records with the same id are replaced; others are kept.</p><textarea name="j" rows="10"></textarea>`,async fd=>{let o;try{o=JSON.parse(fd.get('j'))}catch(e){toast('That is not a valid backup');return false}if(!o||!o.data){toast('That is not a valid backup');return false}for(const c of COLS)for(const [id,v] of Object.entries(o.data[c]||{}))if(v&&typeof v==='object')await put(c,id,v);if(o.cfg)await putCfg({...cfg,...o.cfg});toast('Backup restored')},{ok:'Restore'})},
@@ -513,7 +522,7 @@ $('#body').addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(!$('#b
 /* PIN lock */
 let unlocked=false,lastAct=Date.now();try{unlocked=sessionStorage.getItem('rk-unlock')==='1'}catch(e){}
 async function pinHash(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dawat-pin:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function checkLock(){const on=!!cfg.pinHash;$('#lockBtn').hidden=!on;const need=on&&!unlocked;const L=$('#lock');if(L.hidden===!need)return;L.hidden=!need;$('#lockName').textContent=cfg.name||'DAWAT RESTAURANT';if(need){$('#lockPin').value='';$('#lockErr').textContent='';setTimeout(()=>$('#lockPin').focus(),50)}}
+function checkLock(){const on=!!cfg.pinHash;$('#lockBtn').hidden=mode!=='db';const need=on&&!unlocked;const L=$('#lock');if(L.hidden===!need)return;L.hidden=!need;$('#lockName').textContent=cfg.name||'DAWAT RESTAURANT';if(need){$('#lockPin').value='';$('#lockErr').textContent='';setTimeout(()=>$('#lockPin').focus(),50)}}
 function lockApp(){unlocked=false;try{sessionStorage.removeItem('rk-unlock')}catch(e){}if(dlg.open)dlg.close();checkLock()}
 $('#lockF').addEventListener('submit',async e=>{e.preventDefault();const v=$('#lockPin').value.trim();if(!v)return;if(await pinHash(v)===cfg.pinHash){unlocked=true;lastAct=Date.now();try{sessionStorage.setItem('rk-unlock','1')}catch(e){}checkLock()}else{$('#lockErr').textContent='Wrong PIN';$('#lockPin').value='';$('#lockPin').focus()}});
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
@@ -543,23 +552,30 @@ setInterval(()=>{if(cur==='dashboard')render()},20000);
 /* data connection */
 function goLocal(){mode='local';try{const o=JSON.parse(ls.get(LS)||'null');if(o&&o.S){COLS.forEach(c=>S[c]=o.S[c]||{});if(o.cfg)cfg={...cfg,...o.cfg}}}catch(e){}render(true)}
 function sub(col,q,fb){let done=false;const on=snap=>{const o={};snap.docs.forEach(d=>o[d.id]=d.data());S[col]=o;if(!(snap.metadata&&snap.metadata.fromCache))loaded.add(col);else if(!loaded.has(col)&&Object.keys(o).length)loaded.add(col);done=true;schedule()};
- try{q.onSnapshot(on,err=>{if(err&&err.code==='permission-denied'){notAllowed();return}if(fb&&!done){sub(col,fb,null)}else toast('Sync problem: '+(err&&err.message||err))})}catch(e){if(fb)sub(col,fb,null)}}
+ try{q.onSnapshot(on,err=>{if(fb&&!done){sub(col,fb,null)}else toast('Sync problem: '+(err&&err.message||err))})}catch(e){if(fb)sub(col,fb,null)}}
 function connect(){
- sub('items',db.collection('items'));sub('suppliers',db.collection('suppliers'));sub('recipes',db.collection('recipes'));sub('purchases',db.collection('purchases'));sub('sales',db.collection('sales'));sub('prep',db.collection('prep'));sub('tallies',db.collection('tallies'));
- sub('moves',db.collection('moves').where('date','>=',cutoff()),db.collection('moves'));
- try{db.doc('meta/settings').onSnapshot(s=>{if(s.exists)cfg={...cfg,...s.data()};loaded.add('meta');checkLock();schedule()},()=>{loaded.add('meta');schedule()})}catch(e){loaded.add('meta')}
+ sub('items',db.collection(P('items')));sub('suppliers',db.collection(P('suppliers')));sub('recipes',db.collection(P('recipes')));sub('purchases',db.collection(P('purchases')));sub('sales',db.collection(P('sales')));sub('prep',db.collection(P('prep')));sub('tallies',db.collection(P('tallies')));
+ sub('moves',db.collection(P('moves')).where('date','>=',cutoff()),db.collection(P('moves')));
+ try{db.doc(P('meta/settings')).onSnapshot(s=>{if(s.exists)cfg={...cfg,...s.data()};loaded.add('meta');checkLock();schedule()},()=>{loaded.add('meta');schedule()})}catch(e){loaded.add('meta')}
 }
-const wait=setTimeout(()=>{if(mode!=='db'||!ready()){const m=$('#connMsg');if(m)m.innerHTML='Still connecting… <button class="btn sm" data-act="goLocal">Use this browser only</button>'}},15000);
-let fbUser=null;
-function showLogin(msg,denied){const L=document.querySelector('[data-login]');L.hidden=false;$('#loginMsg').textContent=msg||'Sign in with your Google account to open.';$('#loginErr').textContent='';$('#loginBtn').hidden=!!denied;$('#logoutBtn').hidden=!denied}
-function notAllowed(){showLogin((fbUser?fbUser.email:'This account')+' is not allowed to open this app. Ask the owner to add it.',true)}
+const wait=setTimeout(()=>{if(mode==='db'&&!ready()){const m=$('#connMsg');if(m)m.textContent='Still connecting… check your internet.'}},15000);
+let BASE='',fdb=null,gateSetup=false;
+function P(x){return BASE+x}
+function gateMode(on){gateSetup=on;$('#gPin2').hidden=!on;$('#gBtn').textContent=on?'Create PIN':'Open';$('#gMode').textContent=on?'Back':'First time? Create PIN';$('#gateMsg').textContent=on?'Choose a 6 to 8 digit PIN. Everyone will use this PIN.':'Enter PIN to open';$('#gErr').textContent='';$('#gPin').value='';$('#gPin2').value='';$('#gPin').focus()}
+function startStore(k){BASE='stores/'+k+'/';try{sessionStorage.setItem('rk-key',k)}catch(e){}$('#gate').hidden=true;lastAct=Date.now();db=fdb;mode='db';connect();render(true)}
 route();
 (function(){const C=window.FB_CONFIG||{};if(!window.firebase||!C.apiKey){clearTimeout(wait);goLocal();return}
- firebase.initializeApp(C);const auth=firebase.auth();
- $('#loginF').addEventListener('submit',async e=>{e.preventDefault();$('#loginErr').textContent='';try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(err){try{if(err&&/popup/i.test(err.code||''))await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());else $('#loginErr').textContent='Sign in failed. Try again.'}catch(e2){$('#loginErr').textContent='Sign in failed. Try again.'}}});
- $('#logoutBtn').addEventListener('click',()=>auth.signOut());
- auth.onAuthStateChanged(u=>{fbUser=u;if(!u){showLogin();return}document.querySelector('[data-login]').hidden=true;if(!me&&u.displayName){me=u.displayName;ls.set('rk-me',me)}
-  if(mode==='loading'){db=firebase.firestore();mode='db';connect();render(true)}else if(mode==='db')location.reload()});
+ firebase.initializeApp(C);fdb=firebase.firestore();
+ $('#gMode').addEventListener('click',()=>gateMode(!gateSetup));
+ $('#gateF').addEventListener('submit',async e=>{e.preventDefault();const err=t=>{$('#gErr').textContent=t};const pin=$('#gPin').value.trim();
+  if(!/^[0-9]{6,8}$/.test(pin)){err(gateSetup?'PIN must be 6 to 8 digits':'Wrong PIN');return}
+  if(gateSetup&&pin!==$('#gPin2').value.trim()){err('The two PINs are not the same');return}
+  $('#gBtn').disabled=true;try{const k=await pinHash(pin),ref=fdb.doc('stores/'+k+'/meta/settings'),sn=await ref.get();
+   if(!sn.exists){if(!gateSetup){err('Wrong PIN');$('#gPin').value='';return}await ref.set({name:'DAWAT RESTAURANT',currency:'₹',stations:['Tandoor','Curry','Rice','Bar'],sample:false,created:Date.now()})}
+   startStore(k)}catch(x){err('Could not connect. Check internet and try again.')}finally{$('#gBtn').disabled=false}});
+ let k='';try{k=sessionStorage.getItem('rk-key')||''}catch(e){}
+ if(/^[0-9a-f]{64}$/.test(k))startStore(k);else{clearTimeout(wait);$('#gate').hidden=false;setTimeout(()=>$('#gPin').focus(),50)}
+ setInterval(()=>{if(mode==='db'&&Date.now()-lastAct>30*6e4)A.lockNow()},30000);
 })();
 }
 </script>
