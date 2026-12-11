@@ -179,7 +179,7 @@ dialog form{display:flex;flex-direction:column;max-height:92vh}
 </div>
 <dialog id="dlg"><form id="dlgF" novalidate><div class="dh"><h2 id="dlgT"></h2></div><div class="db" id="dlgB"></div><div class="df"><button type="button" class="btn ghost del" id="dlgDel">Delete</button><button type="button" class="btn" data-act="closeDlg" id="dlgX">Cancel</button><button type="submit" class="btn pri" id="dlgOk">Save</button></div></form></dialog>
 <div id="toast" aria-live="polite"></div>
-<div id="gate" class="login" hidden><form id="gateF" autocomplete="off"><svg width="54" height="54" viewBox="0 0 34 34" aria-hidden="true" style="margin:0 auto"><rect x="3" y="3" width="28" height="28" rx="7" fill="#d23a22"/><path d="M11 9v16h4a8 8 0 0 0 0-16z" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><h2>DAWAT RESTAURANT</h2><p id="gateMsg">Enter PIN to open</p><input id="gPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="PIN"><input id="gPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="PIN again" aria-label="PIN again" hidden><div class="err" id="gErr"></div><button class="btn pri" type="submit" id="gBtn">Open</button><button class="btn" type="button" id="gMode">First time? Create PIN</button></form></div>
+<div id="gate" class="login" hidden><form id="gateF" autocomplete="off"><svg width="54" height="54" viewBox="0 0 34 34" aria-hidden="true" style="margin:0 auto"><rect x="3" y="3" width="28" height="28" rx="7" fill="#d23a22"/><path d="M11 9v16h4a8 8 0 0 0 0-16z" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><h2>DAWAT RESTAURANT</h2><p id="gateMsg">Enter PIN to open</p><input id="gPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="PIN"><input id="gPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="PIN again" aria-label="PIN again" hidden><div class="err" id="gErr"></div><button class="btn pri" type="submit" id="gBtn">Open</button><button class="btn" type="button" id="gMode">New setup? Create PIN (only once)</button></form></div>
 <div id="lock" hidden><form id="lockF" autocomplete="off"><svg width="54" height="54" viewBox="0 0 34 34" aria-hidden="true" style="margin:0 auto"><rect x="3" y="3" width="28" height="28" rx="7" fill="#d23a22"/><path d="M11 9v16h4a8 8 0 0 0 0-16z" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><h2 id="lockName">DAWAT RESTAURANT</h2><p>Enter PIN to open</p><input id="lockPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" aria-label="PIN"><div class="err" id="lockErr"></div><button class="btn pri" type="submit">Open</button><p>Forgot PIN? Ask the owner to reset it.</p></form></div>
 
 <script>
@@ -561,8 +561,8 @@ function connect(){
 const wait=setTimeout(()=>{if(mode==='db'&&!ready()){const m=$('#connMsg');if(m)m.textContent='Still connecting… check your internet.'}},15000);
 let BASE='',fdb=null,gateSetup=false;
 function P(x){return BASE+x}
-function gateMode(on){gateSetup=on;$('#gPin2').hidden=!on;$('#gBtn').textContent=on?'Create PIN':'Open';$('#gMode').textContent=on?'Back':'First time? Create PIN';$('#gateMsg').textContent=on?'Choose a 6 to 8 digit PIN. Everyone will use this PIN.':'Enter PIN to open';$('#gErr').textContent='';$('#gPin').value='';$('#gPin2').value='';$('#gPin').focus()}
-function startStore(k){BASE='stores/'+k+'/';try{sessionStorage.setItem('rk-key',k)}catch(e){}$('#gate').hidden=true;lastAct=Date.now();db=fdb;mode='db';connect();render(true)}
+function gateMode(on){gateSetup=on;$('#gPin2').hidden=!on;$('#gBtn').textContent=on?'Create PIN':'Open';$('#gMode').textContent=on?'Back':'New setup? Create PIN (only once)';$('#gateMsg').textContent=on?'Choose a 6 to 8 digit PIN. Everyone will use this PIN.':'Enter PIN to open';$('#gErr').textContent='';$('#gPin').value='';$('#gPin2').value='';$('#gPin').focus()}
+function startStore(k){ls.set('rk-known','1');BASE='stores/'+k+'/';try{sessionStorage.setItem('rk-key',k)}catch(e){}$('#gate').hidden=true;lastAct=Date.now();db=fdb;mode='db';connect();render(true)}
 route();
 (function(){const C=window.FB_CONFIG||{};if(!window.firebase||!C.apiKey){clearTimeout(wait);goLocal();return}
  firebase.initializeApp(C);fdb=firebase.firestore();
@@ -574,7 +574,7 @@ route();
    if(!sn.exists){if(!gateSetup){err('Wrong PIN');$('#gPin').value='';return}await ref.set({name:'DAWAT RESTAURANT',currency:'₹',stations:['Tandoor','Curry','Rice','Bar'],sample:false,created:Date.now()})}
    startStore(k)}catch(x){err('Could not connect. Check internet and try again.')}finally{$('#gBtn').disabled=false}});
  let k='';try{k=sessionStorage.getItem('rk-key')||''}catch(e){}
- if(/^[0-9a-f]{64}$/.test(k))startStore(k);else{clearTimeout(wait);$('#gate').hidden=false;setTimeout(()=>$('#gPin').focus(),50)}
+ if(/^[0-9a-f]{64}$/.test(k))startStore(k);else{clearTimeout(wait);if(ls.get('rk-known')==='1')$('#gMode').hidden=true;$('#gate').hidden=false;setTimeout(()=>$('#gPin').focus(),50)}
  setInterval(()=>{if(mode==='db'&&Date.now()-lastAct>30*6e4)A.lockNow()},30000);
 })();
 }
